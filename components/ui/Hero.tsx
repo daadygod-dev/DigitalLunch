@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Button } from "./button";
+import CenterModal from "@/components/ui/CenterModal"; // Import the new center modal
 
 export default function Hero() {
   return (
@@ -10,7 +11,7 @@ export default function Hero() {
           {/* Left Content */}
           <div className="flex-1 text-center lg:text-left space-y-6">
             <div className="inline-block px-4 py-1.5 bg-blue-50 border border-blue-100 rounded-full">
-              <span className="text-sm font-semibold text-blue-600 tracking-wide ">
+              <span className="text-sm font-semibold text-blue-600 tracking-wide">
                 We Help Business Grow
               </span>
             </div>
@@ -23,7 +24,7 @@ export default function Hero() {
             </h1>
 
             <p className="text-lg lg:text-xl text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-              We provide Digital Innovative Solutions That help Business to build their online presence. engage customers and achieve lasting growth.
+              We provide Digital Innovative Solutions That help Business to build their online presence, engage customers and achieve lasting growth.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
@@ -32,22 +33,41 @@ export default function Hero() {
               >
                Our services
               </Button>
-              <Button 
-                variant="outline" 
-                className="w-full sm:w-auto px-8 h-12 text-base rounded-xl  cursor-pointer border-slate-200 hover:bg-slate-50"
+
+              {/* Updated to CenterModal */}
+              <CenterModal
+                title="Product Demo"
+                description="Experience how our platform accelerates growth."
+                trigger={
+                  <Button 
+                    variant="outline" 
+                    className="w-full sm:w-auto px-8 h-12 text-base rounded-xl cursor-pointer border-slate-200 hover:bg-slate-50"
+                  >
+                    Watch Demo
+                  </Button>
+                }
               >
-                Watch Demo
-              </Button>
+                <div className="space-y-6">
+                  <div className="aspect-video w-full rounded-2xl bg-slate-900 flex items-center justify-center overflow-hidden shadow-2xl">
+                     <p className="text-white font-medium italic">Video Player Ready</p>
+                  </div>
+                  <div className="space-y-2">
+                    <h3 className="text-lg font-bold">What's inside the demo?</h3>
+                    <p className="text-slate-500 text-sm">
+                      A 3-minute walkthrough of our dashboard, automation tools, and 
+                      integration hub.
+                    </p>
+                  </div>
+                </div>
+              </CenterModal>
             </div>
-            
-           
           </div>
 
-          {/* Right Image with Floating Animation */}
+          {/* Right Image */}
           <div className="flex-1 relative w-full max-w-[600px] animate-in fade-in zoom-in duration-1000">
             <div className="relative z-10 animate-float">
                <Image 
-                src="/hero-image.webp" // Save your image as this name
+                src="/hero-image.webp"
                 alt="Digital Analysis Illustration"
                 width={800}
                 height={600}
@@ -55,16 +75,8 @@ export default function Hero() {
                 className="w-full h-auto "
               />
             </div>
-            
-            {/* Background Decorative Glow */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 bg-blue-400/20 blur-[120px] rounded-full -z-10" />
           </div>
-
-        </div>
-
-        <div>
-              {/* Client Logos */}
-
         </div>
       </div>
     </section>
